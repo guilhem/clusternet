@@ -121,6 +121,14 @@ func ForKind(kind schema.GroupVersionKind) interface{} {
 		return &clustersv1beta1.ManagedClusterSpecApplyConfiguration{}
 	case v1beta1.SchemeGroupVersion.WithKind("ManagedClusterStatus"):
 		return &clustersv1beta1.ManagedClusterStatusApplyConfiguration{}
+	case v1beta1.SchemeGroupVersion.WithKind("ManagedValidatingWebhook"):
+		return &clustersv1beta1.ManagedValidatingWebhookApplyConfiguration{}
+	case v1beta1.SchemeGroupVersion.WithKind("ManagedValidatingWebhookConfiguration"):
+		return &clustersv1beta1.ManagedValidatingWebhookConfigurationApplyConfiguration{}
+	case v1beta1.SchemeGroupVersion.WithKind("ManagedValidatingWebhookConfigurationSpec"):
+		return &clustersv1beta1.ManagedValidatingWebhookConfigurationSpecApplyConfiguration{}
+	case v1beta1.SchemeGroupVersion.WithKind("ManagedValidatingWebhookConfigurationStatus"):
+		return &clustersv1beta1.ManagedValidatingWebhookConfigurationStatusApplyConfiguration{}
 	case v1beta1.SchemeGroupVersion.WithKind("NodeStatistics"):
 		return &clustersv1beta1.NodeStatisticsApplyConfiguration{}
 	case v1beta1.SchemeGroupVersion.WithKind("PodStatistics"):

@@ -1,0 +1,118 @@
+---
+# Example: ManagedValidatingWebhookConfiguration
+# This example shows how to create a webhook that validates Pod resources.
+#
+# IMPORTANT: This resource must be created in the DEDICATED NAMESPACE
+# of the target managed cluster in the parent cluster.
+# Format: clusternet-<cluster-id>
+#
+# Example: If your cluster's dedicated namespace is "clusternet-abc123",
+# create this resource in that namespace:
+#   kubectl apply -f webhook-examples.yaml -n clusternet-abc123
+
+apiVersion: clusters.clusternet.io/v1beta1
+kind: ManagedValidatingWebhookConfiguration
+metadata:
+  name: validate-production-pods
+  # namespace: clusternet-abc123  # ← Set this to your cluster's dedicated namespace
+spec:
+  # The agent will expose the webhook server on port 6443
+  webhookServerPort: 6443
+
+  webhooks:
+    # Webhook 1: Validate pod security
+    - name: validate-pod-security
+      rules:
+        - operations: ["CREATE", "UPDATE"]
+          apiGroups: [""]
+          apiVersions: ["v1"]
+          resources: ["pods"]
+      failurePolicy: Fail
+      sideEffects: None
+      admissionReviewVersions: ["v1"]
+      timeoutSeconds: 10
+      namespaceSelector:
+        matchExpressions:
+          - key: skip-validation
+            operator: DoesNotExist
+
+    # Webhook 2: Validate deployments
+    - name: validate-deployments
+      rules:
+        - operations: ["CREATE", "UPDATE"]
+          apiGroups: ["apps"]
+          apiVersions: ["v1"]
+          resources: ["deployments"]
+      failurePolicy: Fail
+      sideEffects: None
+      admissionReviewVersions: ["v1"]
+      timeoutSeconds: 15
+      namespaceSelector:
+        matchLabels:
+          enforce-policies: "true"
+
+---
+# Example: ManagedValidatingWebhookConfiguration for namespace validation
+# This webhook validates namespace resources in a specific cluster.
+#
+# To apply to multiple clusters, create the same resource in each cluster's
+# dedicated namespace.
+
+apiVersion: clusters.clusternet.io/v1beta1
+kind: ManagedValidatingWebhookConfiguration
+metadata:
+  name: validate-namespaces
+  # namespace: clusternet-xyz789  # ← Set this to another cluster's dedicated namespace
+spec:
+  webhooks:
+    - name: validate-namespace-labels
+      rules:
+        - operations: ["CREATE", "UPDATE"]
+          apiGroups: [""]
+          apiVersions: ["v1"]
+          resources: ["namespaces"]
+      failurePolicy: Fail
+      sideEffects: None
+      admissionReviewVersions: ["v1"]
+      timeoutSeconds: 5
+
+---
+# Example: ManagedValidatingWebhookConfiguration with multiple rules
+# This shows more complex validation scenarios for security-critical resources.
+#
+# Use this for high-security clusters where you want to validate
+# security-related resources before they're created.
+
+apiVersion: clusters.clusternet.io/v1beta1
+kind: ManagedValidatingWebhookConfiguration
+metadata:
+  name: validate-security-resources
+  # namespace: clusternet-secure-cluster  # ← For your high-security cluster
+spec:
+  webhooks:
+    - name: validate-security-policies
+      rules:
+        # Validate PodSecurityPolicies
+        - operations: ["CREATE", "UPDATE", "DELETE"]
+          apiGroups: ["policy"]
+          apiVersions: ["v1beta1"]
+          resources: ["podsecuritypolicies"]
+        # Validate NetworkPolicies
+        - operations: ["CREATE", "UPDATE", "DELETE"]
+          apiGroups: ["networking.k8s.io"]
+          apiVersions: ["v1"]
+          resources: ["networkpolicies"]
+        # Validate RBAC resources
+        - operations: ["CREATE", "UPDATE", "DELETE"]
+          apiGroups: ["rbac.authorization.k8s.io"]
+          apiVersions: ["v1"]
+          resources:
+            ["clusterroles", "clusterrolebindings", "roles", "rolebindings"]
+      failurePolicy: Fail
+      sideEffects: None
+      admissionReviewVersions: ["v1"]
+      timeoutSeconds: 20
+      # Only in production namespaces
+      namespaceSelector:
+        matchLabels:
+          environment: production

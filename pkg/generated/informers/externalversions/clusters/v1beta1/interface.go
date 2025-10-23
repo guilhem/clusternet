@@ -27,6 +27,8 @@ type Interface interface {
 	ClusterRegistrationRequests() ClusterRegistrationRequestInformer
 	// ManagedClusters returns a ManagedClusterInformer.
 	ManagedClusters() ManagedClusterInformer
+	// ManagedValidatingWebhookConfigurations returns a ManagedValidatingWebhookConfigurationInformer.
+	ManagedValidatingWebhookConfigurations() ManagedValidatingWebhookConfigurationInformer
 }
 
 type version struct {
@@ -48,4 +50,9 @@ func (v *version) ClusterRegistrationRequests() ClusterRegistrationRequestInform
 // ManagedClusters returns a ManagedClusterInformer.
 func (v *version) ManagedClusters() ManagedClusterInformer {
 	return &managedClusterInformer{factory: v.factory, namespace: v.namespace, tweakListOptions: v.tweakListOptions}
+}
+
+// ManagedValidatingWebhookConfigurations returns a ManagedValidatingWebhookConfigurationInformer.
+func (v *version) ManagedValidatingWebhookConfigurations() ManagedValidatingWebhookConfigurationInformer {
+	return &managedValidatingWebhookConfigurationInformer{factory: v.factory, namespace: v.namespace, tweakListOptions: v.tweakListOptions}
 }

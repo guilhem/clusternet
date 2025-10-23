@@ -20,3 +20,5 @@ package v1beta1
 type ClusterRegistrationRequestExpansion interface{}
 
 type ManagedClusterExpansion interface{}
+
+type ManagedValidatingWebhookConfigurationExpansion interface{}

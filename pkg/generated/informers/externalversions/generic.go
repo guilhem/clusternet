@@ -77,6 +77,8 @@ func (f *sharedInformerFactory) ForResource(resource schema.GroupVersionResource
 		return &genericInformer{resource: resource.GroupResource(), informer: f.Clusters().V1beta1().ClusterRegistrationRequests().Informer()}, nil
 	case v1beta1.SchemeGroupVersion.WithResource("managedclusters"):
 		return &genericInformer{resource: resource.GroupResource(), informer: f.Clusters().V1beta1().ManagedClusters().Informer()}, nil
+	case v1beta1.SchemeGroupVersion.WithResource("managedvalidatingwebhookconfigurations"):
+		return &genericInformer{resource: resource.GroupResource(), informer: f.Clusters().V1beta1().ManagedValidatingWebhookConfigurations().Informer()}, nil
 
 	}
 

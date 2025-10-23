@@ -35,6 +35,10 @@ func (c *FakeClustersV1beta1) ManagedClusters(namespace string) v1beta1.ManagedC
 	return newFakeManagedClusters(c, namespace)
 }
 
+func (c *FakeClustersV1beta1) ManagedValidatingWebhookConfigurations(namespace string) v1beta1.ManagedValidatingWebhookConfigurationInterface {
+	return newFakeManagedValidatingWebhookConfigurations(c, namespace)
+}
+
 // RESTClient returns a RESTClient that is used to communicate
 // with API server by this client implementation.
 func (c *FakeClustersV1beta1) RESTClient() rest.Interface {

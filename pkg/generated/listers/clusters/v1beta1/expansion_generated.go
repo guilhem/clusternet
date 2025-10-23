@@ -28,3 +28,11 @@ type ManagedClusterListerExpansion interface{}
 // ManagedClusterNamespaceListerExpansion allows custom methods to be added to
 // ManagedClusterNamespaceLister.
 type ManagedClusterNamespaceListerExpansion interface{}
+
+// ManagedValidatingWebhookConfigurationListerExpansion allows custom methods to be added to
+// ManagedValidatingWebhookConfigurationLister.
+type ManagedValidatingWebhookConfigurationListerExpansion interface{}
+
+// ManagedValidatingWebhookConfigurationNamespaceListerExpansion allows custom methods to be added to
+// ManagedValidatingWebhookConfigurationNamespaceLister.
+type ManagedValidatingWebhookConfigurationNamespaceListerExpansion interface{}

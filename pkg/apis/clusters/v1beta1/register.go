@@ -55,6 +55,8 @@ func addKnownTypes(scheme *runtime.Scheme) error {
 		&ClusterRegistrationRequestList{},
 		&ManagedCluster{},
 		&ManagedClusterList{},
+		&ManagedValidatingWebhookConfiguration{},
+		&ManagedValidatingWebhookConfigurationList{},
 	)
 	metav1.AddToGroupVersion(scheme, SchemeGroupVersion)
 	return nil

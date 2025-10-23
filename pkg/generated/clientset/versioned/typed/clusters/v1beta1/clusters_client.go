@@ -29,6 +29,7 @@ type ClustersV1beta1Interface interface {
 	RESTClient() rest.Interface
 	ClusterRegistrationRequestsGetter
 	ManagedClustersGetter
+	ManagedValidatingWebhookConfigurationsGetter
 }
 
 // ClustersV1beta1Client is used to interact with features provided by the clusters.clusternet.io group.
@@ -42,6 +43,10 @@ func (c *ClustersV1beta1Client) ClusterRegistrationRequests() ClusterRegistratio
 
 func (c *ClustersV1beta1Client) ManagedClusters(namespace string) ManagedClusterInterface {
 	return newManagedClusters(c, namespace)
+}
+
+func (c *ClustersV1beta1Client) ManagedValidatingWebhookConfigurations(namespace string) ManagedValidatingWebhookConfigurationInterface {
+	return newManagedValidatingWebhookConfigurations(c, namespace)
 }
 
 // NewForConfig creates a new ClustersV1beta1Client for the given config.
